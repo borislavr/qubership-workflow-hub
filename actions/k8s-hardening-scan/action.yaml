@@ -23,7 +23,7 @@ inputs:
     default: ".github/hardening-config.yaml"
   report-title:
     type: string
-    default: "Kubescape Hardening Scan Report"
+    default: "Hardening Scan Report"
 runs:
   using: "composite"
   steps:
