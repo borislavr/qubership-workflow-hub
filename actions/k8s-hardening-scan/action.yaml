@@ -97,7 +97,7 @@ runs:
       shell: bash
       run: |
         if [ -f failed_mandatory_checks.json ]; then
-          echo "⚠️ Mandatory checks failed. Failing the workflow. See '${{ inputs.report-title }}' in job summary for details."
+          echo "⚠️ \033[1;31mMandatory checks failed. Failing the workflow.\033[0m \033[1mSee '${{ inputs.report-title }}' in job summary for details.\033[0m"
           echo "⚠️ Mandatory checks failed. Failing the workflow." >> $GITHUB_STEP_SUMMARY
           # cat failed_mandatory_checks.json
           exit 1
