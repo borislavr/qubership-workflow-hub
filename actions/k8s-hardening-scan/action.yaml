@@ -76,14 +76,15 @@ runs:
       shell: bash
       working-directory: temp/repocode
       run: |
-        echo "[DEBUG] trivy k8s"
-        trivy k8s --format table --include-namespaces ${{ inputs.namespaces }} --report all --output trivy-k8s-all-report.txt
-        trivy k8s --format table --include-namespaces ${{ inputs.namespaces }} --report summary --output trivy-k8s-summary-report.txt
         trivy k8s --format json --include-namespaces ${{ inputs.namespaces }} --report all --output trivy-${{ inputs.output-file }}
-        echo "[DEBUG] trivy config"
-        trivy config --format table --report all --output trivy-config-all-report.txt .
-        trivy config --format json --report all --output trivy-config-all-report.json .
       continue-on-error: true
+
+    - name: Generate markdown report
+      if: inputs.execute-trivy-scan == 'true'
+      shell: bash
+      run: |
+        python3 ${GITHUB_ACTION_PATH}/trivy-report-generator.py trivy-${{ inputs.output-file }} trivy-report.md
+        cat trivy-report.md >> $GITHUB_STEP_SUMMARY
 
     - name: Upload reports as artifact
       if: inputs.execute-trivy-scan == 'true'
