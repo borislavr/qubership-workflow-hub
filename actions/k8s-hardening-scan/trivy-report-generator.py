@@ -50,7 +50,7 @@ def parse_resources(data: dict) -> list[dict]:
                 title = f.get("Title", "")
                 status = f.get("Status", "")   # PASS or FAIL
                 severity = f.get("Severity", "")
-                ignored = finding_wrapper.get("Status", "") == "ignored"
+                ignored = False  # finding_wrapper.get("Status", "") == "ignored"
 
                 # Store title for later use
                 if check_id and title:
