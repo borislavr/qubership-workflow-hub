@@ -90,8 +90,8 @@ runs:
       if: inputs.execute-trivy-scan == 'true'
       uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
       with:
-        path: temp/repocode/trivy-*.*
-        archive: true
+        path: trivy-${{ inputs.output-file }}
+        archive: false
 
     - name: Fail on mandatory checks failure
       if: inputs.fail-on-mandatory-checks == 'true'
