@@ -91,7 +91,11 @@ def severity_to_mandatory(severity: str) -> bool:
 def build_markdown(resources: list[dict], cluster_name: str = "") -> str:
     lines = []
 
-    header = f"# Trivy Security Report"
+    header = f"""### Trivy Hardening Report
+<details>
+<summary>Summary</summary>
+
+"""
     if cluster_name:
         header += f" — Cluster: `{cluster_name}`"
     lines.append(header)
@@ -168,7 +172,7 @@ def build_markdown(resources: list[dict], cluster_name: str = "") -> str:
             lines.append("**Failed mandatory checks:** None")
 
         lines.append("")
-
+    lines.append("</details>")
     return "\n".join(lines)
 
 
