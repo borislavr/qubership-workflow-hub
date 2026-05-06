@@ -44,11 +44,12 @@ def parse_resources(data: dict) -> list[dict]:
         seen = set()  # deduplicate by (id, status) per resource
 
         for result in resource.get("Results", []):
-            for finding_wrapper in result.get("Misconfigurations", []):
-                check_id = finding_wrapper.get("ID", "")
-                title = finding_wrapper.get("Title", "")
-                status = finding_wrapper.get("Status", "")   # PASS or FAIL
-                severity = finding_wrapper.get("Severity", "")
+            for finding_wrapper in result.get("ExperimentalModifiedFindings", []):
+                f = finding_wrapper.get("Finding", {})
+                check_id = f.get("ID", "")
+                title = f.get("Title", "")
+                status = f.get("Status", "")   # PASS or FAIL
+                severity = f.get("Severity", "")
                 ignored = finding_wrapper.get("Status", "") == "ignored"
 
                 # Store title for later use
