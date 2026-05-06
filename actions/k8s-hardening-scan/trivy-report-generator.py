@@ -80,7 +80,7 @@ def parse_resources(data: dict) -> list[dict]:
 
 
 def resource_label(r: dict) -> str:
-    return f"kafka/{r['kind']}/{r['name']}"
+    return f"{r['namespace']}/{r['kind']}/{r['name']}"
 
 
 def severity_to_mandatory(severity: str) -> bool:
