@@ -70,12 +70,15 @@ runs:
     - name: Install Trivy
       if: inputs.execute-trivy-scan == 'true'
       uses: aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514 # v0.2.6
+      with:
+        version: v0.70.0
 
-    - name: Scan Helm chart with Trivy (misconfigurations + images)
+    - name: Scan Helm chart with Trivy
       if: inputs.execute-trivy-scan == 'true'
       shell: bash
       # working-directory: temp/repocode
       run: |
+        # Running trivy k8s scan
         trivy k8s --format json --include-namespaces ${{ inputs.namespaces }} --report all --output trivy-${{ inputs.output-file }}
       continue-on-error: true
 
@@ -83,6 +86,7 @@ runs:
       if: inputs.execute-trivy-scan == 'true'
       shell: bash
       run: |
+        # Running trivy report generator
         python3 ${GITHUB_ACTION_PATH}/trivy-report-generator.py trivy-${{ inputs.output-file }} trivy-report.md
         cat trivy-report.md >> $GITHUB_STEP_SUMMARY
 
