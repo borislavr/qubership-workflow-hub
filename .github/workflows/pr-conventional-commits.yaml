@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  pull-requests: read
 jobs:
   build:
     name: Conventional Commits
@@ -11,4 +13,4 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - uses: webiny/action-conventional-commits@v1.3.0
+      - uses: webiny/action-conventional-commits@v1.4.2
