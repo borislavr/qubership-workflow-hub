@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Check if tag exists
         id: check_tag
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const tag = '${{ github.event.inputs.tag }}';
